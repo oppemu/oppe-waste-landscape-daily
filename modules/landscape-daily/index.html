@@ -1,18 +1,100 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1e5631"><script src="../../common/runtime.js"></script><script src="../../common/form-photo.js?v=20261203-photo-55kb"></script><link rel="stylesheet" href="../../common/theme-unified.css"><title>รายงานประจำวันหน่วยภูมิทัศน์และสนับสนุนกิจกรรม</title>
-<style>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>รายงานประจำวันภูมิทัศน์</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-backdrop">
+            <form id="landscapeReportForm" autocomplete="off" novalidate>
+                <div class="card main-meta-card">
+                    <div class="two-col-row">
+                        <div class="form-group">
+                            <label for="workDate">วันที่ปฏิบัติงาน *</label>
+                            <input type="date" id="workDate">
+                        </div>
 
-:root{color-scheme:light;--ink:#202820;--forest:#294d3c;--green:#46752d;--muted:#52675d;--line:#dbe2d7;--pale:#f0f5e9;--warn:#932c33;--shadow:0 3px 16px #294d3c0c}
-*{box-sizing:border-box}body{margin:0;background:#f6f8f4;color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans Thai",Tahoma,sans-serif}button,select,input,textarea{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #7aa658;outline-offset:3px}[hidden]{display:none!important}
-.hero{background:#fff;border-top:5px solid var(--green);border-bottom:1px solid var(--line)}.hero-inner,main,footer{max-width:960px;margin:auto;padding-inline:24px}.hero-inner{padding-block:22px 28px}.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{display:block;width:244px;max-width:67%;height:auto}.tag{border:1px solid #c7d9b7;border-radius:100px;padding:5px 11px;background:var(--pale);font-weight:650;font-size:.83rem;color:var(--forest);white-space:nowrap}.hero h1{margin:23px 0 3px;color:var(--forest);font-size:clamp(1.52rem,4.8vw,2.45rem);line-height:1.35;font-weight:700;overflow-wrap:anywhere}.hero p{margin:0;color:var(--muted)}main{padding-block:18px 36px}.notice{margin:0 0 15px;border-left:4px solid var(--green);border-radius:6px;background:var(--pale);padding:10px 14px;color:var(--forest);font-size:.92rem}.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.steps a{color:var(--forest);border:1px solid var(--line);background:#fff;border-radius:7px;text-decoration:none;padding:5px 10px;min-height:36px;display:inline-flex;align-items:center;font-size:.9rem}.steps a:hover{background:var(--pale)}
-.card{background:white;border:1px solid var(--line);border-radius:13px;margin:0 0 12px;box-shadow:var(--shadow);scroll-margin-top:12px}.pad{padding:clamp(16px,3.6vw,27px)}h2,h3,legend,.lbl{color:var(--forest)}h2{margin:0 0 11px;font-size:1.23rem;line-height:1.35}h3{margin:0;font-size:1.02rem}.meta{display:grid;gap:16px;grid-template-columns:1fr 1fr}.group{min-width:0}.report-meta{border-bottom:1px solid var(--line);padding-bottom:15px}.report-meta input[readonly]{background:#f4f7f1;color:var(--forest)}.lbl{display:block;font-weight:650;margin:0 0 6px}.required{color:var(--warn)}.hint{color:var(--muted);margin:5px 0 0;font-size:.87rem}.head-with-action{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:21px 0 10px}.head-with-action h2{margin:0}
-select,input[type=date],input[type=time],input[type=text],textarea{border:1px solid #bbcbbd;border-radius:8px;background:#fff;box-shadow:none;width:100%;max-width:100%;min-height:46px;padding:9px 11px}textarea{min-height:92px;resize:vertical}summary{display:flex;align-items:center;gap:10px;min-height:53px;padding:9px 15px;list-style:none;color:var(--forest);font-weight:650}summary::-webkit-details-marker{display:none}summary::after{content:"";inline-size:8px;block-size:8px;border-right:2px solid var(--forest);border-bottom:2px solid var(--forest);transform:rotate(45deg);margin-inline:5px 3px;flex:none}details[open]>summary::after{transform:rotate(225deg)}details[open]>summary{border-bottom:1px solid var(--line);background:#fafcf8;border-radius:12px 12px 0 0}.number{width:27px;height:27px;border:1px solid #ccd9c7;border-radius:50%;display:grid;place-items:center;background:#fff;flex:none}.sum-name{min-width:0;overflow-wrap:anywhere}.sum-state{font-weight:500;color:var(--muted);margin-left:auto;font-size:.84rem;text-align:right;max-width:46%}.sectionbody{display:grid;gap:17px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sectionbody fieldset{border:0;padding:0;margin:0;min-width:0}.sectionbody legend{padding:0;margin:0 0 7px;font-weight:650}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.choice{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;gap:8px;min-height:43px;padding:6px 8px;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--green);background:var(--pale)}.choice input{accent-color:var(--green);margin:0;inline-size:17px;block-size:17px;flex:none}.choice span{min-width:0}.choice-small{grid-template-columns:repeat(2,minmax(0,1fr))}.other{margin-top:8px}.attachment{padding:10px;border:1px dashed #bacdb3;border-radius:8px;background:#fbfdf9}.attachment input{display:block;max-width:100%;font-size:.88rem}.attachment input::file-selector-button{border:1px solid #c5d5bd;background:var(--pale);color:var(--forest);border-radius:6px;padding:7px 9px;font:inherit;margin-right:7px;cursor:pointer}.file-state{overflow-wrap:anywhere;margin:5px 0 0;color:var(--muted);font-size:.83rem}.file-state.bad{color:var(--warn)}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}button{border:1px solid #c5d6bd;border-radius:8px;min-height:44px;padding:8px 15px;background:#fff;color:var(--forest);font-weight:650}button:hover{background:var(--pale)}button.primary{background:var(--green);color:#fff;border-color:var(--green)}button.primary:hover{background:#355e22}.subtle{font-size:.85rem;min-height:36px;padding:5px 10px}.result{border:1px solid #bdd0b5;border-radius:8px;padding:11px 14px;background:var(--pale);color:var(--forest);margin-top:12px}footer{text-align:center;color:var(--muted);font-size:.83rem;padding-block:4px 24px}.time{min-width:0}
-@media(max-width:580px){.hero-inner,main,footer{padding-inline:13px}.hero-inner{padding-block:16px 21px}.hero h1{margin-top:16px}.logo{width:196px}.meta,.field-row,.options,.choice-small{grid-template-columns:1fr}.field-row.time{grid-template-columns:1fr 1fr;gap:9px}.choice{min-height:44px}.pad{padding:14px}.steps{gap:6px}.steps a{font-size:.82rem;padding:4px 8px}.actions button{flex:1}.tag{font-size:.74rem}}
-</style></head><body>
+                        <div class="form-group autocomplete-container">
+                            <label for="workerName">ชื่อผู้ปฏิบัติงาน</label>
+                            <input type="text" id="workerName" placeholder="พิมพ์ชื่อเพื่อค้นหา" autocomplete="off">
+                            <div id="workerNameDropdown" class="autocomplete-dropdown hidden"></div>
+                        </div>
+                    </div>
+                </div>
 
-<main aria-label="รายงานประจำวันหน่วยภูมิทัศน์และสนับสนุนกิจกรรม">
-<form id="preview" autocomplete="off">
-<div id="activity-section" class="head-with-action"><h2>รายการปฏิบัติงาน</h2><button type="button" id="toggle-activities" class="subtle">เปิดทุกรายการ</button></div>
-<div id="activities"></div>
-<details id="supervisor" class="card"><summary><span class="number" aria-hidden="true">✓</span><span class="sum-name">ส่วนผู้ควบคุมงาน</span><span class="sum-state">ไม่บังคับ</span></summary><div class="sectionbody pad"><div id="super-fields" class="sectionbody"></div><div class="group"><label class="lbl" for="pots">จำนวนกระถาง</label><input id="pots" name="pots" type="text" inputmode="numeric"></div><div class="field-row time"><div class="group"><label class="lbl" for="start">เวลาที่เริ่ม</label><input id="start" name="start" type="time"></div><div class="group"><label class="lbl" for="end">เวลาเสร็จ</label><input id="end" name="end" type="time"></div></div><div class="group"><label class="lbl" for="other">อื่นๆ</label><input id="other" name="other" type="text"></div></div></details>
-<div class="actions"><button type="reset">ล้างฟอร์ม</button><button type="submit" class="primary">ส่งรายงาน</button></div><p id="result" class="result" role="status" tabindex="-1" hidden></p></form></main><footer>กองกายภาพและสิ่งแวดล้อม มหาวิทยาลัยมหิดล</footer>
-<script src="daily.js?v=20261206-pa-participants"></script></body></html>
+                <div id="workItemsContainer"></div>
+
+                <div class="card accordion-card" id="supervisorSection">
+                    <button type="button" class="accordion-header" id="supervisorToggleBtn">
+                        <span class="accordion-left">
+                            <span class="accordion-badge">✓</span>
+                            <span class="accordion-title">ส่วนผู้ควบคุมงาน</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-status">ไม่บังคับ</span>
+                            <span class="accordion-chevron" id="supervisorChevron">⌄</span>
+                        </span>
+                    </button>
+                    <div class="accordion-body hidden" id="supervisorBody">
+                        <div class="form-group autocomplete-container">
+                            <label for="supervisorName">ชื่อผู้ควบคุมงาน</label>
+                            <input type="text" id="supervisorName" placeholder="พิมพ์ชื่อผู้ควบคุมงาน" autocomplete="off">
+                            <div id="supervisorDropdown" class="autocomplete-dropdown hidden"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supWorkDetail">รายละเอียดงาน (ผู้ควบคุม)</label>
+                            <input type="text" id="supWorkDetail" placeholder="ระบุรายละเอียดงานที่ผู้ควบคุมตรวจ">
+                        </div>
+
+                        <div class="form-group autocomplete-container">
+                            <label for="supLocation">สถานที่ (ผู้ควบคุม)</label>
+                            <input type="text" id="supLocation" placeholder="พิมพ์เพื่อค้นหาสถานที่" autocomplete="off">
+                            <div id="supLocationDropdown" class="autocomplete-dropdown hidden"></div>
+                        </div>
+
+                        <div class="two-col-row" style="margin-bottom: 0;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="supDeadTreeType">ชนิดต้นไม้ที่รับประกัน</label>
+                                <input type="text" id="supDeadTreeType" placeholder="ระบุชนิดต้นไม้ (ถ้ามี)">
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="supDeadTreeCount">จำนวนตายแกร่ง</label>
+                                <input type="number" id="supDeadTreeCount" placeholder="0" min="0" step="1" inputmode="numeric">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">บันทึกข้อมูล</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="coworkerPopup" class="popup-overlay hidden">
+        <div class="popup-content coworker-popup-content">
+            <h3 class="popup-title" id="coworkerPopupTitle">เลือกผู้ปฏิบัติงานร่วม</h3>
+            <input type="text" id="coworkerSearchInput" class="popup-search-input" placeholder="พิมพ์ชื่อเพื่อกรองรายชื่อ">
+            <div id="coworkerOptionList" class="option-card-group"></div>
+            <button type="button" id="confirmCoworkerBtn" class="popup-confirm-btn">ตกลง</button>
+        </div>
+    </div>
+
+    <div id="successPopup" class="popup-overlay hidden">
+        <div class="popup-content" style="text-align: center;">
+            <div class="popup-icon">✓</div>
+            <h3>ส่งสำเร็จ</h3>
+            <p>บันทึกรายงานประจำวันภูมิทัศน์เรียบร้อยแล้ว</p>
+            <p style="font-size: 15px; margin-top: 15px; color: #111111;">(แตะที่ใดก็ได้เพื่อปิดหน้าต่างนี้)</p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
